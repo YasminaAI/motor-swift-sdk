@@ -2,7 +2,9 @@ import Foundation
 
 /// Use this class to access the different functions within the SDK. You can instantiate any number of clients with different configuration that will propagate to these functions.
 public final class ApiClient: Sendable {
+    public let vehicleLookups: VehicleLookupsClient
     public let quotes: QuotesClient
+    public let embedSessions: EmbedSessionsClient
     public let policies: PoliciesClient
     public let otPs: OtPsClient
     private let httpClient: HTTPClient
@@ -83,7 +85,9 @@ public final class ApiClient: Sendable {
             maxRetries: maxRetries,
             urlSession: urlSession
         )
+        self.vehicleLookups = VehicleLookupsClient(config: config)
         self.quotes = QuotesClient(config: config)
+        self.embedSessions = EmbedSessionsClient(config: config)
         self.policies = PoliciesClient(config: config)
         self.otPs = OtPsClient(config: config)
         self.httpClient = HTTPClient(config: config)

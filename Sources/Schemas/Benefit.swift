@@ -1,13 +1,20 @@
 import Foundation
 
+/// An add-on attached to a provider quote. `amount` tells the two kinds apart: `0` means the benefit is already included in the cover at no extra cost and must not be sent when issuing; a value greater than `0` means it is optional and is only added if you send its `quote_benefit_id` in the `benefits` array of the Issue Policy API.
 public struct Benefit: Codable, Hashable, Sendable {
+    /// Identifies this benefit on this quote. Send the IDs of the paid benefits the customer selected as the `benefits` array when issuing. The same benefit on another provider's quote has a different ID.
     public let quoteBenefitId: String?
+    /// The provider's benefit code. Stable across quote requests, so it is the right key for mapping benefits to your own copy and icons, or for remembering a customer's preferences.
     public let id: String?
+    /// English name of the benefit.
     public let name: String?
     /// Arabic name of the benefit. Use this field instead of `name` when rendering Arabic UIs.
     public let nameAr: String?
+    /// Price of the benefit in SAR, excluding VAT. `0` means the benefit is included with the cover at no extra cost.
     public let amount: Double?
+    /// VAT on `amount`, in SAR. `0` for included benefits.
     public let vat: Double?
+    /// Provider link to the benefit's terms, when one is supplied. Usually `null`.
     public let url: Nullable<String>?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]

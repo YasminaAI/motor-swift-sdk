@@ -1,4 +1,229 @@
 # Reference
+## VehicleLookups
+<details><summary><code>client.vehicleLookups.<a href="/Sources/Resources/VehicleLookups/VehicleLookupsClient.swift">listVehicleMakers</a>(q: String?, requestOptions: RequestOptions?) -> [VehicleLookupItem]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns vehicle makers that have at least one model. Use the returned code when requesting a quote with a customs number.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = ApiClient(token: "<token>")
+
+    _ = try await client.vehicleLookups.listVehicleMakers(q: "Toyota")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**q:** `String?` — Case-insensitive English or Arabic name search. An exact numeric code is also accepted.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.vehicleLookups.<a href="/Sources/Resources/VehicleLookups/VehicleLookupsClient.swift">listVehicleModels</a>(makerCode: Int, q: String?, requestOptions: RequestOptions?) -> [VehicleLookupItem]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns models belonging to the selected maker. The model code submitted in a customs-number quote must belong to its maker code.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = ApiClient(token: "<token>")
+
+    _ = try await client.vehicleLookups.listVehicleModels(
+        makerCode: 101,
+        q: "Toyota"
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**makerCode:** `Int` — Maker code returned by GET /vehicle-makers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**q:** `String?` — Case-insensitive English or Arabic name search. An exact numeric code is also accepted.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.vehicleLookups.<a href="/Sources/Resources/VehicleLookups/VehicleLookupsClient.swift">listVehicleBodyTypes</a>(q: String?, requestOptions: RequestOptions?) -> [VehicleLookupItem]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns body types accepted when requesting a quote with a customs number.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = ApiClient(token: "<token>")
+
+    _ = try await client.vehicleLookups.listVehicleBodyTypes(q: "Toyota")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**q:** `String?` — Case-insensitive English or Arabic name search. An exact numeric code is also accepted.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Quotes
 <details><summary><code>client.quotes.<a href="/Sources/Resources/Quotes/QuotesClient.swift">showQuote</a>(id: String, requestOptions: RequestOptions?) -> QuoteResponse</code></summary>
 <dl>
@@ -114,7 +339,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.quotes.<a href="/Sources/Resources/Quotes/QuotesClient.swift">listQuotes</a>(dateFrom: CalendarDate?, dateTo: CalendarDate?, perPage: Int?, includeAggregates: Bool?, requestOptions: RequestOptions?) -> PaginatedQuoteResponse</code></summary>
+<details><summary><code>client.quotes.<a href="/Sources/Resources/Quotes/QuotesClient.swift">listQuotes</a>(ownerId: String?, dateFrom: CalendarDate?, dateTo: CalendarDate?, perPage: Int?, includeAggregates: Bool?, requestOptions: RequestOptions?) -> PaginatedQuoteResponse</code></summary>
 <dl>
 <dd>
 
@@ -134,6 +359,7 @@ private func main() async throws {
     let client = ApiClient(token: "<token>")
 
     _ = try await client.quotes.listQuotes(
+        ownerId: "1234567890",
         dateFrom: CalendarDate("2026-06-01")!,
         dateTo: CalendarDate("2026-06-30")!,
         perPage: 10,
@@ -152,6 +378,14 @@ try await main()
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**ownerId:** `String?` — Returns only the quote requests of this owner: the `owner_id` you sent when you requested the quotes.
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -235,11 +469,22 @@ private func main() async throws {
     let client = ApiClient(token: "<token>")
 
     _ = try await client.quotes.requestQuotes(request: .init(
-        otp: "123456",
-        ownerId: "owner_id",
-        phone: "phone",
-        birthdate: CalendarDate("2023-01-15")!,
-        carEstimatedCost: 1.1
+        otp: "1234",
+        ownerId: "7001234567",
+        authorizedPersonId: "1012345678",
+        email: "fleet@example.com",
+        phone: "0500000000",
+        carSequenceNumber: "123456789",
+        isOwnershipTransfer: false,
+        carEstimatedCost: 45000,
+        carModelYear: 2024,
+        drivers: [
+            PostQuoteRequestsRequestDriversItem(
+                ownerId: "2345678901",
+                birthdate: CalendarDate("1990-03-15")!,
+                drivingPercentage: 100
+            )
+        ]
     ))
 }
 
@@ -259,6 +504,355 @@ try await main()
 <dd>
 
 **request:** `Requests.PostQuoteRequestsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.quotes.<a href="/Sources/Resources/Quotes/QuotesClient.swift">uploadVehiclePhotos</a>(id: String, request: Requests.PostQuoteRequestsIdAttachmentsRequest, requestOptions: RequestOptions?) -> PostQuoteRequestsIdAttachmentsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Uploads the five vehicle photos required for comprehensive cover and registers them with the insurance provider against the selected quote. Call it before requesting the payment OTP: the provider downloads and checks every image during this call, so a photo it cannot read is rejected while the customer can still retake it, rather than after they have paid. All five are required together — a partial set is rejected. The provider keeps the first set of photos it accepts for a vehicle, so a later upload for the same vehicle still returns 200 with `already_registered: true` and leaves the registered photos as they are. The quote_price_id must belong to a comprehensive quote. In the embedded flow, photos stored with Store vehicle photos for an embed session are registered by the embed itself; you do not call this endpoint.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = ApiClient(token: "<token>")
+
+    _ = try await client.quotes.uploadVehiclePhotos(
+        id: "11",
+        request: .init(
+            quotePriceId: "quote_price_id",
+            front: .init(data: Data("".utf8)),
+            back: .init(data: Data("".utf8)),
+            right: .init(data: Data("".utf8)),
+            left: .init(data: Data("".utf8)),
+            chassis: .init(data: Data("".utf8))
+        )
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — ID of the quote request the photos belong to
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.PostQuoteRequestsIdAttachmentsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## EmbedSessions
+<details><summary><code>client.embedSessions.<a href="/Sources/Resources/EmbedSessions/EmbedSessionsClient.swift">createEmbedSession</a>(request: Requests.PostEmbedSessionsRequest, requestOptions: RequestOptions?) -> EmbedSession</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Requests quotes and opens an embeddable session on them in one call, and returns a URL to put in an iframe or a WebView. Takes everything Request Quotes takes, plus where the session will run.
+
+The customer compares quotes, chooses add-ons, gives a payout account, uploads vehicle photos and verifies by OTP inside the embed. The issued policy and its payment link are handed back to your page or your app.
+
+To show the quotes again after the hour is up, call this again with the same payload. The quote OTP stays valid for hours, so the customer is not asked to verify twice.
+
+Register the sites and app links a session may be opened for in API Management first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = ApiClient(token: "<token>")
+
+    _ = try await client.embedSessions.createEmbedSession(request: .init(
+        otp: "1234",
+        ownerId: "7001234567",
+        authorizedPersonId: "1012345678",
+        email: "fleet@example.com",
+        phone: "0500000000",
+        carSequenceNumber: "123456789",
+        isOwnershipTransfer: false,
+        carEstimatedCost: 45000,
+        carModelYear: 2024,
+        drivers: [
+            PostEmbedSessionsRequestDriversItem(
+                ownerId: "2345678901",
+                birthdate: CalendarDate("1990-03-15")!,
+                drivingPercentage: 100
+            )
+        ],
+        platform: .web,
+        parentOrigin: "https://www.example.com"
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.PostEmbedSessionsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.embedSessions.<a href="/Sources/Resources/EmbedSessions/EmbedSessionsClient.swift">showEmbedSession</a>(id: String, requestOptions: RequestOptions?) -> GetEmbedSessionsIdResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a session you created earlier, including its URL and whether it has expired.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = ApiClient(token: "<token>")
+
+    _ = try await client.embedSessions.showEmbedSession(id: "1")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The session id returned when it was created.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.embedSessions.<a href="/Sources/Resources/EmbedSessions/EmbedSessionsClient.swift">storeVehiclePhotosForAnEmbedSession</a>(id: String, request: Requests.PostEmbedSessionsIdPhotosRequest, requestOptions: RequestOptions?) -> PostEmbedSessionsIdPhotosResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**Embedded flow only.** If your site or app already holds the five vehicle photos comprehensive cover needs, hand them over here after opening the session and before the customer opens the embed. The customer is then not asked to upload photos inside the frame: Yasmina registers this set with the insurance provider itself, against whichever quotation the customer picks.
+
+Same files and limits as Upload vehicle photos, without a `quote_price_id`. The photos are checked and stored only; nothing is sent to the provider by this call. All five are required together, and calling it again replaces the stored set.
+
+Do not use this from a server-to-server integration: there, upload the photos against the selected quote with Upload vehicle photos.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = ApiClient(token: "<token>")
+
+    _ = try await client.embedSessions.storeVehiclePhotosForAnEmbedSession(
+        id: "1",
+        request: .init(
+            front: .init(data: Data("".utf8)),
+            back: .init(data: Data("".utf8)),
+            right: .init(data: Data("".utf8)),
+            left: .init(data: Data("".utf8)),
+            chassis: .init(data: Data("".utf8))
+        )
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The session id returned when it was created.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.PostEmbedSessionsIdPhotosRequest` 
     
 </dd>
 </dl>
@@ -555,7 +1149,7 @@ private func main() async throws {
     let client = ApiClient(token: "<token>")
 
     _ = try await client.policies.issuePolicy(request: .init(
-        otp: "123456",
+        otp: "1234",
         quoteRequestId: 123,
         quoteReferenceId: "550e8400-e29b-41d4-a716-446655440000",
         quotePriceId: "550e8400-e29b-41d4-a716-446655440001"
@@ -610,7 +1204,7 @@ try await main()
 <dl>
 <dd>
 
-This endpoint sends a one-time password (OTP) to the provided email and phone number for quote verification. It should be called before creating a quote request.
+Sends a quote verification OTP to the provided email and phone number. The OTP remains valid for 8 hours and can be reused for multiple quote requests during that period. Requesting a new quote OTP invalidates the previous one.
 </dd>
 </dl>
 </dd>
@@ -685,7 +1279,7 @@ try await main()
 <dl>
 <dd>
 
-This endpoint sends a one-time password (OTP). It should be called before issuing a policy.
+Sends a separate policy issuance OTP. This OTP is valid for 15 minutes and must be submitted to POST /policies before it expires. The 8-hour quote OTP validity does not apply to policy issuance.
 </dd>
 </dl>
 </dd>
@@ -712,7 +1306,8 @@ private func main() async throws {
         ownerId: "1012345678",
         quoteRequestId: 123,
         quoteReferenceId: "550e8400-e29b-41d4-a716-446655440000",
-        quotePriceId: "550e8400-e29b-41d4-a716-446655440001"
+        quotePriceId: "550e8400-e29b-41d4-a716-446655440001",
+        iban: "SA0380000000608010167519"
     ))
 }
 

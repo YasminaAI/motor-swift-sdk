@@ -14,6 +14,8 @@ extension Requests {
         public let quoteReferenceId: String
         /// Unique identifier for the quote price ID that exists inside a quote item (coming from POST /quote-requests)
         public let quotePriceId: String
+        /// The customer's Saudi IBAN: SA followed by 22 alphanumeric characters, no spaces. It must be a valid Saudi IBAN (correct check digits), so made-up values are rejected. It is sent to the insurance provider with the payment OTP request and used to transfer claim settlements and refunds to the customer; the account is never charged.
+        public let iban: String
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -24,6 +26,7 @@ extension Requests {
             quoteRequestId: Int,
             quoteReferenceId: String,
             quotePriceId: String,
+            iban: String,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.email = email
@@ -32,6 +35,7 @@ extension Requests {
             self.quoteRequestId = quoteRequestId
             self.quoteReferenceId = quoteReferenceId
             self.quotePriceId = quotePriceId
+            self.iban = iban
             self.additionalProperties = additionalProperties
         }
 
@@ -43,6 +47,7 @@ extension Requests {
             self.quoteRequestId = try container.decode(Int.self, forKey: .quoteRequestId)
             self.quoteReferenceId = try container.decode(String.self, forKey: .quoteReferenceId)
             self.quotePriceId = try container.decode(String.self, forKey: .quotePriceId)
+            self.iban = try container.decode(String.self, forKey: .iban)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -55,6 +60,7 @@ extension Requests {
             try container.encode(self.quoteRequestId, forKey: .quoteRequestId)
             try container.encode(self.quoteReferenceId, forKey: .quoteReferenceId)
             try container.encode(self.quotePriceId, forKey: .quotePriceId)
+            try container.encode(self.iban, forKey: .iban)
         }
 
         /// Keys for encoding/decoding struct properties.
@@ -65,6 +71,7 @@ extension Requests {
             case quoteRequestId = "quote_request_id"
             case quoteReferenceId = "quote_reference_id"
             case quotePriceId = "quote_price_id"
+            case iban
         }
     }
 }

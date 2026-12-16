@@ -6,7 +6,7 @@ extension Requests {
         public let email: String
         /// Phone number starting with 05 and containing 10 digits
         public let phone: String
-        /// National ID or Iqama ID of the car owner (10 digits)
+        /// National ID or Iqama ID of the car owner (10 digits). For a company buyer, the authorized person's ID: they receive and enter the code.
         public let ownerId: String
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]

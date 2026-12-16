@@ -9,6 +9,19 @@ public final class PoliciesClient: Sendable {
 
     /// Show a specific policy
     ///
+    /// ```swift
+    /// import Foundation
+    /// import Api
+    ///
+    /// private func main() async throws {
+    ///     let client = ApiClient(token: "<token>")
+    ///
+    ///     _ = try await client.policies.showPolicy(carPolicy: "1")
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func showPolicy(carPolicy: String, requestOptions: RequestOptions? = nil) async throws -> Policy {
         return try await httpClient.performRequest(
@@ -20,6 +33,23 @@ public final class PoliciesClient: Sendable {
     }
 
     /// Listing requested policies
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Api
+    ///
+    /// private func main() async throws {
+    ///     let client = ApiClient(token: "<token>")
+    ///
+    ///     _ = try await client.policies.listPolicies(
+    ///         dateFrom: CalendarDate("2026-06-01")!,
+    ///         dateTo: CalendarDate("2026-06-30")!,
+    ///         includeAggregates: true
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
     ///
     /// - Parameter dateFrom: Inclusive lower bound for the policy date. For issued policies (`status=1`), this filters by `uploaded_at` (the provider policy issue timestamp) and falls back to `created_at` when `uploaded_at` is unavailable. For other statuses, this filters by `created_at`.
     /// - Parameter dateTo: Inclusive upper bound for the policy date. For issued policies (`status=1`), this filters by `uploaded_at` (the provider policy issue timestamp) and falls back to `created_at` when `uploaded_at` is unavailable. For other statuses, this filters by `created_at`.
@@ -50,6 +80,24 @@ public final class PoliciesClient: Sendable {
     }
 
     /// For issuing a new policy
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Api
+    ///
+    /// private func main() async throws {
+    ///     let client = ApiClient(token: "<token>")
+    ///
+    ///     _ = try await client.policies.issuePolicy(request: .init(
+    ///         otp: "1234",
+    ///         quoteRequestId: 123,
+    ///         quoteReferenceId: "550e8400-e29b-41d4-a716-446655440000",
+    ///         quotePriceId: "550e8400-e29b-41d4-a716-446655440001"
+    ///     ))
+    /// }
+    ///
+    /// try await main()
+    /// ```
     ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func issuePolicy(request: Requests.PostPoliciesRequest, requestOptions: RequestOptions? = nil) async throws -> Policy {
